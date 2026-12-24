@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking young sea turtles in St. Joseph Bay</title>
+<meta name="description" content="Eighty underwater receivers in St. Joseph Bay, Florida, listen for tagged loggerhead, green and Kemp's ridley sea turtles. A project of the Griffin Lab at the University of South Florida with the U.S. Geological Survey.">
+<meta name="theme-color" content="#04212b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tracking young sea turtles in St. Joseph Bay">
+<meta property="og:description" content="Eighty underwater receivers listen for tagged sea turtles in St. Joseph Bay, Florida.">
+<meta property="og:url" content="https://lpgriffinlab.com/turtles/">
+<meta property="og:image" content="https://lpgriffinlab.com/turtles/img/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=EB+Garamond:ital,wght@0,400..500;1,400..500&display=swap">
+<style>
+  :root {
+    --deep: #04212b;
+    --sea: #0b4652;
+    --flat: #8ccbc3;
+    --mist: #eaf1ef;
+    --quiet: #4b666c;
+    --line: #c5d5d2;
+    --gold: #f0a034;
+    --white: #f7fbfa;
+    --gut: clamp(1.15rem, 4vw, 3rem);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--deep);
+    font-family: Archivo, system-ui, -apple-system, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 var(--gut); }
+
+  /* Hero: the turtle first, the hardware second */
+  .hero { position: relative; background: var(--deep); }
+  .hero img { width: 100%; height: clamp(260px, 52vh, 520px); object-fit: cover;
+              object-position: 50% 58%; display: block; opacity: .85; }
+  .hero-text { position: absolute; inset: auto 0 0 0; padding: var(--gut);
+               background: linear-gradient(to top, #04212bfa 0%, #04212bd9 42%, #04212b00 100%); }
+  .hero-text div { max-width: 760px; margin: 0 auto; }
+  h1 { font-family: "EB Garamond", Garamond, Georgia, serif;
+       font-size: clamp(1.75rem, 5vw, 3rem); line-height: 1.12;
+       margin: 0 0 .4rem; color: #fff; font-weight: 500; }
+  .kicker { margin: 0; color: var(--flat); font-size: .95rem;
+            letter-spacing: .06em; text-transform: uppercase; }
+
+  .lead { font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.5;
+          color: var(--sea); margin: 2rem 0 1.25rem; }
+  h2 { font-family: "EB Garamond", Garamond, Georgia, serif; font-weight: 500;
+       font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 2.5rem 0 .6rem; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--sea); }
+  a:hover, a:focus-visible { color: var(--deep); }
+
+  /* The map is the one interactive thing on the page */
+  .map { margin: 1.25rem 0 .6rem; border: 1px solid var(--line); border-radius: 6px;
+         overflow: hidden; background: var(--mist); }
+  .map iframe { display: block; width: 100%; height: clamp(360px, 62vh, 560px); border: 0; }
+  .cap { font-size: .92rem; color: var(--quiet); margin: 0 0 1rem; }
+
+  /* Back into the rest of the site */
+  .sitebar { background: var(--deep); display: flex; flex-wrap: wrap; align-items: baseline;
+             gap: .4rem 1.1rem; padding: .7rem 1.2rem; }
+  .sitebar a { color: #cfe3df; text-decoration: none; font-size: .92rem; }
+  .sitebar a:hover, .sitebar a:focus-visible { color: #fff; text-decoration: underline; }
+  .sitebar .brand { font-weight: 700; font-size: 1rem; color: #fff; margin-right: .4rem; }
+  .sitelinks { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+
+  /* The map takes the pointer only once it is clicked, so it cannot swallow
+     the page scroll on the way past. */
+  .guard { position: relative; }
+  .guard-cover { position: absolute; inset: 0; width: 100%; border: 0; margin: 0; padding: 0;
+                 background: transparent; cursor: pointer; font: inherit; display: grid; place-items: center; }
+  .guard-cover span { background: #04212bd9; color: #fff; font-weight: 600; font-size: .95rem;
+                      padding: .45rem .9rem; border-radius: 99px; opacity: 0; transition: opacity .15s; }
+  .guard-cover:hover span, .guard-cover:focus-visible span { opacity: 1; }
+  .guard-cover[hidden] { display: none; }
+  @media (hover: none) { .guard-cover span { opacity: 1; } }
+
+  /* Small locator map, beside the text on a wide screen */
+  .locator { float: right; width: min(300px, 44%); margin: .2rem 0 1rem 1.5rem; }
+  .locator img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--line); }
+  .locator figcaption { margin-top: .4rem; font-size: .85rem; color: var(--quiet); line-height: 1.45; }
+  @media (max-width: 560px) { .locator { float: none; width: 100%; margin: 1.2rem 0; } }
+
+  /* The tag and the receiver, beside the words that describe them */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.3rem 0 .4rem; }
+  .pair figure { margin: 0; }
+  .pair img { width: 100%; height: 250px; object-fit: cover; border-radius: 6px; display: block; }
+  .pair figcaption { margin-top: .45rem; font-size: .9rem; color: var(--quiet); line-height: 1.45; }
+  @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } .pair img { height: 220px; } }
+
+  .support { background: var(--mist); margin-top: 3rem; padding: 2.25rem 0 2.5rem;
+             border-top: 1px solid var(--line); }
+  .support h2 { margin-top: 0; }
+  .marks { list-style: none; display: flex; flex-wrap: wrap; align-items: center;
+           gap: 1.2rem 2rem; padding: 0; margin: 0 0 1.1rem; }
+  .marks img { display: block; width: auto; }
+  .marks a:hover img, .marks a:focus-visible img { opacity: .72; }
+  .fine { font-size: .92rem; color: var(--quiet); margin: 0; }
+
+  footer { background: var(--deep); color: var(--mist); padding: 2.25rem 0 2.75rem; }
+  footer a { color: var(--flat); }
+  footer p { margin: 0 0 .5rem; }
+  .footname { font-family: "EB Garamond", Garamond, Georgia, serif;
+              font-size: 1.3rem; color: #fff; }
+</style>
+</head>
+<body>
+
+<nav class="sitebar" aria-label="Griffin Lab">
+  <a class="brand" href="/">Griffin Lab</a>
+  <span class="sitelinks">
+    <a href="/research/">Research</a>
+    <a href="/the-team/">Team</a>
+    <a href="/publications/">Publications</a>
+    <a href="/news/">News</a>
+    <a href="/contact/">Contact</a>
+  </span>
+</nav>
+
+<header class="hero">
+  <picture>
+    <source media="(min-width:900px)" srcset="img/turtle-catch-2000.jpg">
+    <img src="img/turtle-catch-900.jpg" alt="A researcher in shallow water lifting a loggerhead turtle from a net">
+  </picture>
+  <div class="hero-text"><div>
+    <p class="kicker">Griffin Lab &middot; University of South Florida</p>
+    <h1>Tracking young sea turtles in St.&nbsp;Joseph Bay</h1>
+  </div></div>
+</header>
+
+<main class="wrap">
+  <p class="lead">Eighty receivers sit on the floor of St. Joseph Bay, Florida, listening for young sea turtles.</p>
+
+  <figure class="locator">
+    <img src="img/where-is-the-bay.jpg" alt="Map of Florida with St. Joseph Bay circled on the panhandle coast" loading="lazy">
+    <figcaption>The bay sits behind the St. Joseph Peninsula, on the Gulf coast.</figcaption>
+  </figure>
+
+  <p>The bay is on the Florida panhandle coast, beside the town of Port St. Joe and about 30 miles southeast of Panama City. Loggerhead, green and Kemp&rsquo;s ridley turtles all grow up here. Each turtle we catch carries a small acoustic tag, and any receiver it swims past records which turtle it was and when. Months of those records show where the turtles feed, how long they stay, and where they go when they leave.</p>
+
+  <p>Doctoral student <a href="/the-team/#jake-kelley">Jake Kelley</a> leads the work with <a href="https://www.usgs.gov/staff-profiles/margaret-lamont">Dr. Meg Lamont</a> of the U.S. Geological Survey. Tagging began in late summer 2026 and carries on over the next couple of years, with more than 150 turtles expected.</p>
+
+  <h2>Tags and receivers</h2>
+  <p>A tag sends out a coded ping that identifies the turtle carrying it. The receivers sit on the bay floor and write down every ping they hear, with the time it arrived. Every few months we lift the receivers, download what they heard, and put them back. Nobody has to follow a turtle to learn where it went.</p>
+  <p>Turtles are caught, tagged and released under marine turtle permit MTP-25/26-152A from the Florida Fish and Wildlife Conservation Commission and federal permit 21366-01 from the National Marine Fisheries Service.</p>
+
+  <div class="pair">
+    <figure>
+      <img src="img/loggerhead-aboard.jpg" alt="Close-up of a young loggerhead turtle's head on a boat deck" style="object-position:50% 50%" loading="lazy">
+      <figcaption>A young loggerhead, aboard for a few minutes before release.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/receiver-mooring.jpg" alt="An acoustic receiver mounted upright on a concrete block on a boat deck" style="object-position:50% 45%" loading="lazy">
+      <figcaption>A receiver, on the concrete block that stands it upright on the bay floor.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Receiver map</h2>
+  <div class="map">
+    <div class="guard"><iframe title="Map of the acoustic receivers in St. Joseph Bay, Florida" src="sjb-array-map.html" loading="lazy"></iframe><button type="button" class="guard-cover"><span>Click to use the map</span></button></div>
+  </div>
+  <p class="cap">Each dot is a receiver. The gold cluster at the southern end is a tighter group that works together to fix a turtle&rsquo;s position, not simply record that it passed.</p>
+
+  <h2>Injured turtles</h2>
+  <p>To report an injured, dead or harassed sea turtle anywhere in Florida, call the Wildlife Alert line run by the Florida Fish and Wildlife Conservation Commission on <a href="tel:+18884043922">888-404-FWCC (3922)</a>.</p>
+
+  <h2>Coverage</h2>
+  <p>The project has been written up by <a href="https://www.usf.edu/arts-sciences/news/2026/nov-26/underwater-listening-network-will-reveal-young-sea-turtles-movements.aspx">USF News</a>, <a href="https://www.wmnf.org/new-university-of-south-florida-project-tracks-juvenile-sea-turtles/">WMNF 88.5 FM</a>, <a href="https://baynews9.com/fl/tampa/news/2026/12/22/where-do-young-sea-turtles-go-usf-researchers-hope-to-find-out">Spectrum Bay News 9</a> and the <a href="https://wildlifeflorida.org/grants-at-work-tracking-young-sea-turtles-in-floridas-coastal-waters/">Fish &amp; Wildlife Foundation of Florida</a>.</p>
+</main>
+
+<section class="support">
+  <div class="wrap">
+    <h2>Support</h2>
+    <ul class="marks">
+      <li><a href="https://oceantrackingnetwork.org/"><img src="img/logo-otn.png" alt="Ocean Tracking Network" style="height:52px"></a></li>
+      <li><a href="https://helpingseaturtles.org/get-a-plate/"><img src="img/logo-sea-turtle-plate.png" alt="Florida sea turtle license plate" style="height:76px"></a></li>
+      <li><a href="https://wildlifeflorida.org/"><img src="img/logo-fwff.png" alt="Fish &amp; Wildlife Foundation of Florida" style="height:76px"></a></li>
+      <li><a href="https://www.usgs.gov/"><img src="img/logo-usgs.png" alt="U.S. Geological Survey" style="height:57px"></a></li>
+    </ul>
+    <p class="fine">Equipment support comes from the <a href="https://oceantrackingnetwork.org/">Ocean Tracking Network</a>. The tags are paid for by grants from two Florida specialty license plates: the <a href="https://helpingseaturtles.org/">Sea Turtle Grants Program</a>, funded from the sale of the <a href="https://helpingseaturtles.org/get-a-plate/">Florida sea turtle license plate</a>, and the <a href="https://wildlifeflorida.org/">Fish &amp; Wildlife Foundation of Florida</a>, through the <a href="https://wildlifeflorida.org/discover-floridas-oceans-tag-grants/">Discover Florida&rsquo;s Oceans</a> plate. The work is carried out in partnership with the <a href="https://www.usgs.gov/">U.S. Geological Survey</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="footname">Griffin Lab</p>
+    <p>Marine Sustainability Lab, Department of Integrative Biology<br>University of South Florida, Tampa, Florida</p>
+    <p><a href="/">lpgriffinlab.com</a> &middot; <a href="/contact/">Contact</a></p>
+  </div>
+</footer>
+
+<script>
+  // Hand the map the pointer only on a click; take it back when the reader
+  // moves off it or scrolls it out of view.
+  document.querySelectorAll(".guard").forEach(box => {
+    const cover = box.querySelector(".guard-cover");
+    if (matchMedia("(hover: none)").matches) cover.firstElementChild.textContent = "Tap to use the map";
+    cover.addEventListener("click", () => { cover.hidden = true; });
+    box.addEventListener("mouseleave", () => { cover.hidden = false; });
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) cover.hidden = false; }).observe(box);
+  });
+</script>
+<script data-goatcounter="https://griffinlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
